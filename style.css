@@ -1,0 +1,236 @@
+html {
+    scroll-behavior: smooth; /* To odpowiada za płynną jazdę */
+}
+body {
+            /* ZMIANA: Tu wprowadzamy Lato jako główną czcionkę */
+            font-family: 'Lato', sans-serif; 
+            background-color: #f4f4f4;
+            margin: 0;
+            color: #333;
+            line-height: 1.6; /* Dodajemy to, żeby tekst "oddychał" (odstępy między liniami) */
+        }
+
+        /* NOWOŚĆ: Specjalny styl dla nagłówków */
+        h1, h2, h3 {
+            /* ZMIANA: Nagłówki będą miały czcionkę Montserrat */
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700; /* Pogrubienie */
+            margin-top: 0;
+        }
+
+header {
+    background-color: #2c3e50;
+    color: #ffffff;
+    padding: 10px 40px; /* Mniejszy padding góra/dół, większy po bokach */
+    
+    /* FLEXBOX MAGIC */
+    display: flex;             /* Ustawiamy H1 i NAV obok siebie */
+    justify-content: space-between; /* H1 leci maksymalnie w lewo, NAV maksymalnie w prawo */
+    align-items: center;       /* Idealne wyśrodkowanie w pionie (kluczowe!) */
+}
+
+/* Musimy trochę zmniejszyć H1, żeby się ładnie mieściło w pasku */
+header h1 {
+    font-size: 20px; 
+    margin: 0; /* Usuwamy domyślne marginesy nagłówka, żeby nie psuły wyrównania */
+}   
+
+        /* --- STYLIZACJA MENU --- */
+        
+        /* 1. Usuwamy kropki i domyślne wcięcia z listy */
+        nav ul {
+            display: flex;           /* 1. Włączamy tryb Flex (elementy wskakują w jeden rząd) */
+            justify-content: center; /* 2. Wyśrodkowujemy całą grupę na ekranie */
+            gap: 30px;               /* 3. Nowoczesny sposób na odstępy (zamiast margin!) */
+            list-style-type: none; /* Usuwa kropki */
+            padding: 0;
+            margin: 0;
+        }
+
+        /* 2. Ustawiamy elementy obok siebie */
+        nav li {
+            
+                    
+        }
+
+        /* 3. Wygląd samych linków */
+        nav a {
+            color: #ffffff;         /* Biały tekst */
+            text-decoration: none;  /* Usuwa podkreślenie linku */
+            font-weight: bold;      /* Pogrubienie */
+            text-transform: uppercase; /* Zamiana na WIELKIE LITERY */
+            font-size: 14px;
+            transition: color 0.3s; /* Płynna zmiana koloru (animacja) */
+        }
+
+        /* 4. Efekt po najechaniu myszką (HOVER) */
+        nav a:hover {
+            color: #1abc9c; /* Zmiana koloru na turkusowy po najechaniu */
+            text-decoration: underline; /* Dodajemy podkreślenie dla efektu */
+        }
+        nav a i {
+            margin-right: 8px; /* Odsuwamy ikonkę od tekstu o 8 pikseli */
+        }
+
+        /* --- KONIEC STYLI MENU --- */
+
+        main {
+            max-width: 800px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center; 
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        /* --- FORMULARZ KONTAKTOWY --- */
+        
+        form {
+            margin-top: 20px;
+            text-align: left; /* Etykiety i pola chcemy wyrównane do lewej */
+            max-width: 500px; /* Formularz nie powinien być zbyt szeroki */
+            margin-left: auto; 
+            margin-right: auto; /* Wyśrodkowanie formularza */
+        }
+
+        /* Styl dla etykiet (podpisów pól) */
+        label {
+            display: block; /* Każda etykieta w nowej linii */
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        /* Styl dla pól wpisywania (input) i pola tekstowego (textarea) */
+        input, textarea {
+            width: 100%;    /* Szerokość na 100% kontenera */
+            padding: 10px;  /* Wygodny odstęp wewnątrz */
+            margin-bottom: 15px; /* Odstęp pod każdym polem */
+            border: 1px solid #ccc; /* Szara ramka */
+            border-radius: 4px;     /* Lekkie zaokrąglenie */
+            box-sizing: border-box; /* WAŻNE: Sprawia, że padding nie poszerza elementu poza 100% */
+            font-family: inherit;   /* Dziedziczenie czcionki z body */
+        }
+
+        /* Styl dla przycisku wysyłania */
+        button {
+            background-color: #2c3e50; /* Ten sam kolor co nagłówek */
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer; /* Zmienia kursor w rączkę */
+            font-size: 16px;
+            transition: background 0.3s;
+            width: 100%; /* Przycisk na całą szerokość */
+        }
+
+        button:hover {
+            background-color: #1abc9c; /* Turkusowy po najechaniu (jak w menu) */
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+            color: #777;
+        }
+        footer  a {
+            text-align: left;
+        }
+        footer a i {
+            margin-right: 8px; /* Odsuwamy ikonkę od tekstu o 8 pikseli */
+            
+        }
+        
+        p {
+            text-align: left;
+        }
+
+        #social_media{
+            text-align: center;
+        }
+        
+        /* --- STYL PRZYCISKU DARK MODE --- */
+.btn-mode {
+    background: transparent; /* Przezroczyste tło */
+    border: 1px solid white; /* Biała ramka */
+    color: white;            /* Biała ikonka */
+    padding: 5px 10px;
+    border-radius: 20px;     /* Zaokrąglony kształt */
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-mode:hover {
+    background: white;
+    color: #2c3e50;          /* Odwracamy kolory po najechaniu */
+}
+
+/* --- DEFINICJA TRYBU CIEMNEGO --- */
+/* Te style zadziałają TYLKO wtedy, gdy <body> ma klasę "dark-mode" */
+
+body.dark-mode {
+    background-color: #1a1a1a; /* Bardzo ciemne szare tło */
+    color: #f4f4f4;            /* Jasny tekst */
+}
+
+/* Musimy przyciemnić białe pudełko "main" */
+body.dark-mode main {
+    background-color: #2b2b2b; /* Ciemnoszary kontener */
+    box-shadow: 0 0 10px rgba(255,255,255,0.1); /* Jasny cień zamiast ciemnego */
+}
+
+/* Zmieniamy kolor etykiet w formularzu, żeby były czytelne na ciemnym */
+body.dark-mode label {
+    color: #ccc;
+}
+
+/* Przyciemniamy pola formularza */
+body.dark-mode input, 
+body.dark-mode textarea {
+    background-color: #444;
+    color: white;
+    border-color: #555;
+}
+
+
+        /* --- WERSJA MOBILNA (RWD) --- */
+
+/* Te reguły zadziałają TYLKO na ekranach węższych niż 600px (tablety i telefony) */
+@media (max-width: 600px) {
+    
+    /* 1. Zmieniamy układ menu na pionowy */
+    nav li {
+        display: block;       /* Zamiast 'inline-block' (obok siebie), dajemy 'block' (jedno pod drugim) */
+        margin: 10px 0;       /* Większe odstępy góra-dół, żeby łatwiej trafić palcem */
+        border-bottom: 1px solid rgba(255,255,255,0.1); /* Opcjonalnie: cienka linia oddzielająca linki */
+        padding-bottom: 5px;
+    }
+
+    /* 2. Zmniejszamy padding w nagłówku i treści, żeby nie marnować miejsca */
+    header {
+        padding: 10px;
+    }
+    
+    main {
+        width: 95%;      /* Na małym ekranie wykorzystujemy prawie całą szerokość */
+        margin-top: 10px;
+        padding: 15px;
+    }
+
+    /* 3. Zmniejszamy trochę nagłówki, żeby nie zajmowały całego ekranu */
+    h1 {
+        font-size: 24px;
+    }
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moja Pierwsza Strona</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+   
+</head>
+
+<body>
+
+    <header>
+        <h1>Witaj w moim świecie!</h1>
+        
+        <nav>
+            <ul>
+                <li><a href="index.html"><i class="fa-solid fa-house"></i>Start</a></li>
+                <li><a href="index.html"><i class="fa-solid fa-user"></i> O mnie</a></li>
+                <li><a href="#"><i class="fa-solid fa-briefcase"></i> Portfolio</a></li>
+                <li><a href=#kontakt><i class="fa-solid fa-envelope"></i> Kontakt</a></li>
+
+                <li>
+                    <button id="theme-toggle" class="btn-mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+        <section>
+            <h1>Skontaktuj się ze mną</h1>
+            <p>Masz pytania? Wypełnij formularz poniżej, a postaram się odpowiedzieć jak najszybciej.</p>
+        </section>
+
+        <section id="kontakt">
+            <form action="#" method="post">
+                <label for="name">Twoje imię:</label>
+                <input type="text" id="name" placeholder="Np. Jan Kowalski">
+
+                <label for="email">Twój email:</label>
+                <input type="email" id="email" placeholder="jan@przyklad.pl">
+
+                <label for="message">Wiadomość:</label>
+                <textarea id="message" rows="5" placeholder="O czym chcesz pogadać?"></textarea>
+
+                <button type="submit">Wyślij wiadomość</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p id="social_media">Znajdź mnie w sieci:</p>
+        <a href="https://www.facebook.com/profile.php?id=61566510005938"><i class="fa-brands fa-facebook"></i>MP Cars</a>        
+        <p>&copy; 2023 Moja Strona</p>
+    </footer>
+    <script>
+        // 1. Znajdujemy przycisk na stronie
+        const toggleButton = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // --- CZEŚĆ 1: Sprawdzenie pamięci przy wejściu na stronę ---
+        
+        // Pytamy przeglądarkę: "Hej, czy masz coś zapisane pod hasłem 'wybrany-motyw'?"
+        const savedTheme = localStorage.getItem('wybrany-motyw');
+
+        // Jeśli w pamięci jest "dark", włączamy tryb ciemny od razu
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+            toggleButton.innerHTML = '<i class="fa-solid fa-sun"></i>'; // Od razu ustawiamy słoneczko
+        }
+
+        // --- CZEŚĆ 2: Obsługa kliknięcia (Zapisywanie) ---
+
+        toggleButton.addEventListener('click', function() {
+            // Przełączamy klasę
+            body.classList.toggle('dark-mode');
+
+            // Sprawdzamy, jaki jest teraz stan i zapisujemy go
+            if (body.classList.contains('dark-mode')) {
+                toggleButton.innerHTML = '<i class="fa-solid fa-sun"></i>';
+                
+                // MAGIA: Zapisujemy do szufladki
+                localStorage.setItem('wybrany-motyw', 'dark'); 
+            } else {
+                toggleButton.innerHTML = '<i class="fa-solid fa-moon"></i>';
+                
+                // MAGIA: Zapisujemy do szufladki
+                localStorage.setItem('wybrany-motyw', 'light');
+            }
+        });
+    </script>
+
+</body>
+</html>
